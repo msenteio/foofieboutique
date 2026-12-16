@@ -184,7 +184,7 @@
     <p class="tagline">Soft glam, smooth skin &amp; pretty lashes 🎀</p>
     <p class="where">📍 High Point, NC · Home studio &amp; house calls</p>
     <div class="socials">
-      <a href="https://instagram.com/hassanahkhalifa" target="_blank" rel="noopener" aria-label="Instagram">
+      <a href="https://instagram.com/foofieboutique" target="_blank" rel="noopener" aria-label="Instagram">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
       </a>
       <a href="https://tiktok.com/@secretsannn" target="_blank" rel="noopener" aria-label="TikTok">
@@ -230,7 +230,7 @@
         <dt>Wednesday</dt><dd>9:00 AM – 6:00 PM</dd>
         <dt>Sunday</dt><dd>12:00 PM – 8:00 PM</dd>
         <dt>Every other day</dt><dd>8:00 PM – Midnight 🌙</dd>
-        <p class="note">After-hours appointments (8 PM to midnight) are <b>house calls only</b>. Booking is by request: you'll get a DM back to confirm your time.</p>
+        <p class="note">After-hours appointments (8 PM to midnight) are <b>house calls only</b>. House calls have a $15 travel fee. Booking is by request: you'll get a DM back to confirm your time.</p>
       </dl>
     </div>
   </section>
@@ -250,7 +250,7 @@
     <h2>Good to Know</h2>
     <details>
       <summary>Deposits</summary>
-      <div class="body"><p>Facials and Brazilian waxes (and any bundle that includes them) need a <b>10% deposit</b> to hold your spot. You'll get deposit details when your appointment is confirmed.</p></div>
+      <div class="body"><p>Facials and Brazilian waxes (and any bundle that includes them) need a <b>10% deposit</b> to hold your spot. Once your appointment is confirmed, send your deposit by Cash App to <b>$hassanahkay</b>.</p></div>
     </details>
     <details>
       <summary>Cancellations</summary>
@@ -275,9 +275,9 @@
       <summary>FAQ</summary>
       <div class="body">
         <p><b>Where are you?</b><br>High Point, NC. The exact address is sent when your appointment is confirmed.</p><br>
-        <p><b>Do you do house calls?</b><br>Yes! Any day from 8 PM to midnight, and during regular hours on Wednesdays and Sundays.</p><br>
+        <p><b>Do you do house calls?</b><br>Yes! Any day from 8 PM to midnight, and during regular hours on Wednesdays and Sundays. House calls have a <b>$15 travel fee</b>.</p><br>
         <!-- EDIT: confirm payment methods -->
-        <p><b>How do I pay?</b><br>Payment options are shared when your appointment is confirmed.</p><br>
+        <p><b>How do I pay?</b><br>Deposits go through Cash App to <b>$hassanahkay</b>. Ask about paying the rest when you book.</p><br>
         <p><b>Is my appointment booked when I send the request?</b><br>Not yet. You'll get a DM or text back to confirm your time (and deposit, if needed).</p>
       </div>
     </details>
@@ -302,9 +302,11 @@
    EDIT HERE: everything about the business lives in this block.
    ===================================================================== */
 const CONFIG = {
-  instagram: "hassanahkhalifa",  // where booking DMs go
-  phone: "",                     // e.g. "3365551234" to show a "Text instead" button
+  instagram: "foofieboutique",   // where booking DMs go
+  phone: "3368147955",           // shows a "Text instead" button
   depositRate: 0.10,
+  travelFee: 15,                 // added to house calls
+  cashApp: "hassanahkay",        // Cash App cashtag for deposits
 };
 
 // Each category = one button on the page. Options are what clients can book.
@@ -341,7 +343,7 @@ const SERVICES = [
     desc:"Fluffy, pretty lashes that make your eyes pop.",
     tip:"<b>Aftercare:</b> don't get your lashes wet or wash them for the first 24 hours.",
     options:[
-      { id:"lash-set", name:"Lash Application", mins:30, time:"30 min", price:40 },
+      { id:"lash-set", name:"Cluster Lashes", mins:30, time:"30 min", price:40 },
     ]},
   { id:"lift", name:"Lash Lift", emoji:"🦋",
     desc:"Your natural lashes, lifted and curled for weeks. No mascara needed.",
@@ -358,14 +360,16 @@ const SERVICES = [
     desc:"Darker, fuller-looking lashes and brows, without makeup.",
     tip:"<b>Aftercare:</b> after a lash tint, don't get your lashes wet for the first 24 hours.",
     options:[
-      { id:"tint", name:"Lash & Brow Tint", mins:25, time:"25 min", price:25 },
+      { id:"tint-lash", name:"Lash Tint", mins:25, time:"25 min", price:25 },
+      { id:"tint-brow", name:"Brow Tint", mins:25, time:"25 min", price:25 },
     ]},
   { id:"bundles", name:"Bundles", emoji:"🎀", featured:true,
     desc:"Treat yourself and save. Bestie-approved combos.",
     options:[
-      { id:"b-lifted", name:"Lifted & Tinted", incl:"Lash Lift + Lash & Brow Tint", mins:70, time:"70 min", price:60, was:70 },
-      { id:"b-brow", name:"Brow Bestie", incl:"Brow Wax + Brow Lamination + Tint", mins:85, time:"85 min", price:68, was:80 },
-      { id:"b-glow", name:"Full Glow Up", incl:"Lash Lift + Brow Lamination + Tint", mins:115, time:"about 2 hrs", price:99, was:115 },
+      { id:"b-lifted", name:"Lifted & Tinted", incl:"Lash Lift + Lash Tint", mins:70, time:"70 min", price:60, was:70 },
+      { id:"b-liftshape", name:"Lift & Shape", incl:"Brow Wax + Lash Lift", mins:60, time:"60 min", price:50, was:55 },
+      { id:"b-brow", name:"Brow Bestie", incl:"Brow Wax + Brow Lamination + Brow Tint", mins:85, time:"85 min", price:68, was:80 },
+      { id:"b-glow", name:"Full Glow Up", incl:"Lash Lift + Lash Tint + Brow Lamination + Brow Tint", mins:140, time:"about 2 hrs 20 min", price:119, was:140 },
       { id:"b-fresh", name:"Fresh Face", incl:"Signature Facial + Brow Wax + Lip Wax", mins:90, time:"90 min", price:72, was:80, deposit:true },
       { id:"b-picture", name:"Picture Day", incl:"Signature Facial + Soft Beat Makeup", mins:120, time:"2 hrs", price:110, was:125, deposit:true },
       { id:"b-smooth", name:"Silky Smooth", incl:"Brazilian + Underarm Wax", mins:70, time:"70 min", price:68, was:75, deposit:true },
@@ -502,7 +506,8 @@ function showBooking(){
       ${t.items.length ? `
         <div class="bag-list">${t.items.map(o => `<div class="bag-item"><span><b>${o.name}</b><br><span class="hint">${o.cat} · ${o.time}</span></span><span>${money(o.price)} <button class="rm" data-remove="${o.id}" aria-label="Remove">✕</button></span></div>`).join("")}</div>
         <div class="totals">
-          <div class="row big"><span>Total</span><span>${money(t.price)}</span></div>
+          <div class="row hint" id="travelRow" style="display:none"><span>🚗 House call travel fee</span><span>${money(CONFIG.travelFee)}</span></div>
+          <div class="row big"><span>Total</span><span id="grandTotal">${money(t.price)}</span></div>
           <div class="row hint"><span>About ${fmtMins(t.mins)}</span></div>
           ${t.dep ? `<div class="row deposit"><span>10% deposit to hold your spot</span><span>${money(t.dep)}</span></div>` : ""}
         </div>
@@ -524,7 +529,7 @@ function showBooking(){
         <div class="f"><span style="font-size:13px;font-weight:500">Where?</span>
           <div class="seg">
             <label><input type="radio" name="where" value="studio" ${form.where === "studio" ? "checked" : ""}>🏠 Her studio</label>
-            <label><input type="radio" name="where" value="house" ${form.where === "house" ? "checked" : ""}>🚗 House call</label>
+            <label><input type="radio" name="where" value="house" ${form.where === "house" ? "checked" : ""}>🚗 House call +$${CONFIG.travelFee}</label>
           </div>
         </div>
         <label class="f" id="areaField">Your area / neighborhood<input name="area" placeholder="e.g. Emerywood, Jamestown…" value="${esc(form.area)}"></label>
@@ -561,7 +566,10 @@ function wireForm(){
       studio.disabled = h.houseOnly;
       if (h.houseOnly) f.querySelector('input[value="house"]').checked = true;
     }
-    $("#areaField").style.display = f.querySelector('input[value="house"]').checked ? "" : "none";
+    const house = f.querySelector('input[value="house"]').checked;
+    $("#areaField").style.display = house ? "" : "none";
+    $("#travelRow").style.display = house ? "" : "none";
+    $("#grandTotal").textContent = money(totals().price + (house ? CONFIG.travelFee : 0));
     sync();
   };
   f.addEventListener("input", sync);
@@ -587,7 +595,8 @@ function buildMessage(){
   return [
     "Hi Foofie Boutique! 🎀 I'd like to book:",
     ...t.items.map(o => `• ${o.name} (${money(o.price)})`),
-    `Total: ${money(t.price)} · about ${fmtMins(t.mins)}`,
+    form.where === "house" ? `• House call travel fee (${money(CONFIG.travelFee)})` : null,
+    `Total: ${money(t.price + (form.where === "house" ? CONFIG.travelFee : 0))} · about ${fmtMins(t.mins)}`,
     t.dep ? `Deposit: ${money(t.dep)} (10%)` : null,
     "",
     `📅 ${dateTxt} at ${form.time}`,
@@ -607,6 +616,7 @@ function showDone(){
       <div class="big-emoji">💌</div>
       <h3>Almost done!</h3>
       <p class="desc">Send this message to finish your request. Your spot is held once I confirm${totals().dep ? " and your deposit is in" : ""}.</p>
+      ${totals().dep ? `<p class="tip">After I confirm, send your <b>${money(totals().dep)} deposit</b> on Cash App to <a href="https://cash.app/$${CONFIG.cashApp}" target="_blank" rel="noopener" style="color:var(--pink-deep);font-weight:600">$${CONFIG.cashApp}</a>.</p>` : ""}
       <div class="msg" id="msgText">${esc(msg)}</div>
       <div class="btn-row">
         <a class="btn-dark" id="dmBtn" href="https://ig.me/m/${CONFIG.instagram}" target="_blank" rel="noopener">Copy &amp; send on Instagram</a>
