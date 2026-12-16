@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Foofie Boutique · Beauty in High Point, NC</title>
+<meta name="description" content="Facials, soft glam makeup, waxing, lashes, lash lifts, brow lamination and tinting in High Point, NC. Home studio and house calls.">
+<meta name="theme-color" content="#f3eeec">
+<link rel="icon" href="images/logo-heart.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f3eeec; --card:#ffffff; --ink:#1f1a1c; --muted:#7a6f73;
+    --pink:#ff6fae; --pink-deep:#e8508f; --blush:#fde3ee; --blush-2:#ffd0e3;
+    --gold:#e3a83c; --line:#eadfe2; --radius:22px;
+    --shadow:0 6px 20px rgba(232,80,143,.10), 0 1px 3px rgba(0,0,0,.05);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Poppins",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  body.locked{overflow:hidden}
+  .wrap{max-width:480px;margin:0 auto;padding:20px 18px 120px}
+  button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+  img{display:block;max-width:100%}
+  .script{font-family:"Great Vibes",cursive;font-weight:400}
+
+  /* ---------- Header ---------- */
+  header{text-align:center;padding-top:4px}
+  .logo{width:210px;height:210px;margin:0 auto -14px;object-fit:cover}
+  .tagline{font-size:15px;font-weight:500}
+  .where{color:var(--muted);font-size:13px;margin-top:4px}
+  .socials{display:flex;justify-content:center;gap:14px;margin:16px 0 6px}
+  .socials a{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--card);box-shadow:var(--shadow);color:var(--ink)}
+  .socials svg{width:20px;height:20px}
+
+  .promo{margin:18px 0 0;background:var(--ink);color:#fff;border-radius:16px;padding:11px 16px;font-size:13px;text-align:center}
+  .promo b{color:var(--blush-2);font-weight:600}
+
+  .cta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:14px 0 6px;padding:17px;border-radius:999px;background:var(--pink);color:#fff;font-weight:600;font-size:16px;box-shadow:0 8px 22px rgba(255,111,174,.35);transition:transform .15s}
+  .cta:active{transform:scale(.98)}
+
+  /* ---------- Sections ---------- */
+  section{margin-top:34px}
+  h2{font-family:"Great Vibes",cursive;font-weight:400;font-size:38px;text-align:center;line-height:1;margin-bottom:14px}
+  h2 .bow{font-family:"Poppins";font-size:20px;vertical-align:middle}
+
+  /* ---------- Link buttons (Linktree style) ---------- */
+  .links{display:flex;flex-direction:column;gap:12px}
+  .link{display:flex;align-items:center;gap:14px;width:100%;padding:8px 16px 8px 8px;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);text-align:left;transition:transform .15s}
+  .link:active{transform:scale(.98)}
+  .thumb{flex:none;width:62px;height:62px;border-radius:16px;object-fit:cover;background:linear-gradient(135deg,var(--blush),var(--blush-2));display:grid;place-items:center;font-size:28px}
+  .link .txt{flex:1;min-width:0}
+  .link .name{font-weight:600;font-size:15.5px}
+  .link .from{font-size:12.5px;color:var(--muted)}
+  .link .chev{color:var(--pink);font-size:20px}
+
+  /* ---------- Gallery ---------- */
+  .gallery{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:4px 18px 10px;scrollbar-width:none}
+  .gallery::-webkit-scrollbar{display:none}
+  .gallery button{flex:none;width:58%;scroll-snap-align:center;border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+  .gallery img{width:100%;aspect-ratio:3/4;object-fit:cover}
+
+  /* ---------- Cards ---------- */
+  .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+  .about p+p{margin-top:8px}
+  .hours{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:14px}
+  .hours dt{font-weight:600}
+  .hours dd{color:var(--muted);text-align:right}
+  .hours .note{grid-column:1/-1;font-size:12.5px;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px;margin-top:4px}
+
+  .reviews{display:flex;flex-direction:column;gap:10px}
+  .review{background:var(--card);border-radius:18px;padding:14px 16px;box-shadow:var(--shadow);font-size:14px}
+  .review .stars{color:var(--gold);letter-spacing:2px;font-size:13px}
+  .placeholder{color:var(--muted);font-style:italic}
+
+  details{background:var(--card);border-radius:18px;box-shadow:var(--shadow);margin-bottom:10px;overflow:hidden}
+  summary{list-style:none;padding:15px 18px;font-weight:600;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--pink);font-size:20px;font-weight:400;transition:transform .2s}
+  details[open] summary::after{transform:rotate(45deg)}
+  details .body{padding:0 18px 16px;font-size:14px;color:#433a3d}
+  details .body li{margin:0 0 6px 18px}
+
+  footer{text-align:center;margin-top:40px;font-size:12px;color:var(--muted)}
+  footer .script{font-size:26px;color:var(--ink)}
+
+  /* ---------- Bag bar ---------- */
+  .bagbar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;justify-content:center;transform:translateY(120%);transition:transform .25s;z-index:30;pointer-events:none}
+  .bagbar.show{transform:none}
+  .bagbar button{pointer-events:auto;max-width:448px;width:100%;display:flex;justify-content:space-between;align-items:center;padding:15px 22px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+  .bagbar .count{background:var(--pink);border-radius:999px;padding:2px 10px;font-size:13px;margin-right:8px}
+
+  /* ---------- Sheets ---------- */
+  .scrim{position:fixed;inset:0;background:rgba(31,26,28,.45);opacity:0;pointer-events:none;transition:opacity .25s;z-index:40}
+  .scrim.show{opacity:1;pointer-events:auto}
+  .sheet{position:fixed;left:0;right:0;bottom:0;margin:0 auto;max-width:520px;max-height:92vh;overflow-y:auto;background:var(--bg);border-radius:26px 26px 0 0;transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);z-index:50;padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+  .sheet.show{transform:none}
+  .sheet .grab{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:linear-gradient(var(--bg) 70%,transparent);z-index:2}
+  .sheet .grab::before{content:"";position:absolute;left:50%;top:7px;width:40px;height:4px;border-radius:4px;background:#d8cbcf;transform:translateX(-50%)}
+  .close{width:36px;height:36px;border-radius:50%;background:var(--card);box-shadow:var(--shadow);font-size:18px;margin-left:auto}
+  .back{font-size:14px;font-weight:500;color:var(--pink-deep)}
+  .sheet-hero{margin:0 16px;border-radius:20px;overflow:hidden;aspect-ratio:4/3;background:linear-gradient(135deg,var(--blush),var(--blush-2));display:grid;place-items:center;font-size:70px}
+  .sheet-hero.short{aspect-ratio:auto;height:120px;font-size:56px}
+  .sheet-hero{position:relative}
+  .sheet-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+  .sheet-inner{padding:16px 18px}
+  .sheet h3{font-family:"Great Vibes",cursive;font-weight:400;font-size:40px;line-height:1.05}
+  .sheet .desc{color:#4c4245;font-size:14px;margin-top:6px}
+  .tip{margin-top:12px;background:var(--blush);border-radius:14px;padding:10px 14px;font-size:13px}
+  .tip b{color:var(--pink-deep)}
+
+  .opts{margin-top:16px;display:flex;flex-direction:column;gap:10px}
+  .opt{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:18px;padding:13px 14px;box-shadow:var(--shadow)}
+  .opt .info{flex:1;min-width:0}
+  .opt .oname{font-weight:600;font-size:14.5px}
+  .opt .meta{font-size:12.5px;color:var(--muted)}
+  .opt .incl{font-size:12px;color:var(--muted);margin-top:2px}
+  .opt .price{font-weight:600;white-space:nowrap;text-align:right}
+  .opt .was{display:block;font-size:11.5px;color:var(--muted);text-decoration:line-through;font-weight:400}
+  .badge{display:inline-block;font-size:10.5px;font-weight:600;background:#fff4dd;color:#9a6a12;border-radius:999px;padding:1px 8px;margin-left:4px;vertical-align:middle}
+  .add{flex:none;min-width:64px;padding:8px 12px;border-radius:999px;border:1.5px solid var(--pink);color:var(--pink-deep);font-weight:600;font-size:13px}
+  .add.on{background:var(--pink);color:#fff}
+
+  /* ---------- Booking form ---------- */
+  .bag-list{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+  .bag-item{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card);border-radius:14px;padding:10px 12px;font-size:14px}
+  .bag-item .rm{color:var(--muted);font-size:18px;padding:0 4px}
+  .totals{margin-top:10px;font-size:14px;display:flex;flex-direction:column;gap:2px}
+  .totals .row{display:flex;justify-content:space-between}
+  .totals .big{font-weight:600;font-size:16px}
+  .deposit{color:var(--pink-deep)}
+  .addmore{margin-top:8px;font-size:13.5px;font-weight:500;color:var(--pink-deep)}
+
+  form{margin-top:18px;display:flex;flex-direction:column;gap:14px}
+  label.f{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:500}
+  input,select,textarea{font:inherit;font-size:16px;padding:13px 14px;border-radius:14px;border:1.5px solid var(--line);background:#fff;color:var(--ink);width:100%}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--pink)}
+  textarea{min-height:80px;resize:vertical}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .seg label{display:flex;align-items:center;justify-content:center;gap:6px;padding:12px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font-size:14px;font-weight:500;text-align:center;cursor:pointer}
+  .seg input{position:absolute;opacity:0;width:0;height:0}
+  .seg label:has(input:checked){border-color:var(--pink);background:var(--blush)}
+  .seg label:has(input:disabled){opacity:.4;cursor:not-allowed}
+  .hint{font-size:12.5px;color:var(--muted);font-weight:400}
+  .check{display:flex;gap:10px;align-items:flex-start;font-size:13.5px}
+  .check input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:var(--pink)}
+  .check a{color:var(--pink-deep)}
+  .submit{width:100%;padding:16px;border-radius:999px;background:var(--pink);color:#fff;font-weight:600;font-size:16px}
+  .err{color:#c0264f;font-size:13px;min-height:1em}
+
+  .done{text-align:center}
+  .done .big-emoji{font-size:54px}
+  .msg{white-space:pre-wrap;text-align:left;background:#fff;border-radius:16px;padding:14px;font-size:13px;margin:14px 0;border:1.5px dashed var(--blush-2)}
+  .btn-row{display:flex;flex-direction:column;gap:10px}
+  .btn-dark{padding:15px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+  .btn-ghost{padding:14px;border-radius:999px;border:1.5px solid var(--ink);font-weight:600;text-decoration:none;color:var(--ink);display:block;text-align:center}
+  .toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,40px);background:var(--ink);color:#fff;border-radius:999px;padding:10px 18px;font-size:13.5px;opacity:0;transition:.25s;z-index:80;pointer-events:none}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* ---------- Lightbox ---------- */
+  .lightbox{position:fixed;inset:0;background:rgba(20,16,18,.92);display:none;place-items:center;z-index:90;padding:20px}
+  .lightbox.show{display:grid}
+  .lightbox img{max-height:88vh;border-radius:16px}
+
+  /* ---------- "Honey Blush" color grade: applied to every photo so they match ---------- */
+  .grade{filter:brightness(1.05) contrast(.93) saturate(.9) sepia(.16) hue-rotate(-12deg)}
+  .tint{position:relative;overflow:hidden}
+  .tint::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(160deg,rgba(255,170,205,.22),rgba(227,168,60,.12));mix-blend-mode:soft-light}
+  .about-top{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+  .about-top .pic{flex:none;width:84px;height:84px;border-radius:50%;border:3px solid var(--blush-2)}
+  .about-top .pic img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+  .about-top .hi{font-family:"Great Vibes",cursive;font-size:30px;line-height:1.1}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===== Header ===== -->
+  <header>
+    <img class="logo" src="images/logo-heart.png" alt="Foofie Boutique">
+    <p class="tagline">Soft glam, smooth skin &amp; pretty lashes 🎀</p>
+    <p class="where">📍 High Point, NC · Home studio &amp; house calls</p>
+    <div class="socials">
+      <a href="https://instagram.com/hassanahkhalifa" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+      </a>
+      <a href="https://tiktok.com/@secretsannn" target="_blank" rel="noopener" aria-label="TikTok">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.3 2.1 1.6 3.6 3.9 3.8v3.1a7 7 0 0 1-3.9-1.2v6.1A5.8 5.8 0 1 1 10.8 9v3.2a2.7 2.7 0 1 0 2.7 2.7V3h3.1z"/></svg>
+      </a>
+      <a href="https://youtube.com/@hassanahkhalifa" target="_blank" rel="noopener" aria-label="YouTube">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1c.3-1.2.4-2.5.4-3.8s-.1-2.6-.4-3.8zM10 15V9l5.2 3L10 15z"/></svg>
+      </a>
+    </div>
+    <!-- EDIT: new-client special (remove this block if she doesn't want one) -->
+    <p class="promo">New here? <b>Take 10% off your first visit</b> 💕 just mention it when you book</p>
+    <button class="cta" data-open-booking>Book an appointment ✨</button>
+  </header>
+
+  <!-- ===== Services ===== -->
+  <section id="services">
+    <h2>Services <span class="bow">🎀</span></h2>
+    <div class="links" id="links"></div>
+  </section>
+
+  <!-- ===== Gallery ===== -->
+  <section id="work">
+    <h2>My Work</h2>
+    <div class="gallery" id="gallery"></div>
+  </section>
+
+  <!-- ===== About ===== -->
+  <section id="about">
+    <h2>Hey, Bestie</h2>
+    <div class="card about">
+      <div class="about-top"><div class="pic tint"><img class="grade" src="images/hassanah.jpg" alt="Hassanah, owner of Foofie Boutique"></div><p class="hi">Hi, I'm Hassanah 🍯</p></div>
+      <!-- EDIT: her own words go here -->
+      <p> Foofie Boutique is my cozy little beauty spot in High Point, where you can come relax, get pampered, and leave feeling like <i>that girl</i>.</p>
+      <p>Come see me at my home studio, or I'll come to you with a house call. Everyone is welcome here.</p>
+    </div>
+  </section>
+
+  <!-- ===== Hours ===== -->
+  <section id="hours">
+    <h2>Hours</h2>
+    <div class="card">
+      <dl class="hours">
+        <dt>Wednesday</dt><dd>9:00 AM – 6:00 PM</dd>
+        <dt>Sunday</dt><dd>12:00 PM – 8:00 PM</dd>
+        <dt>Every other day</dt><dd>8:00 PM – Midnight 🌙</dd>
+        <p class="note">After-hours appointments (8 PM to midnight) are <b>house calls only</b>. Booking is by request: you'll get a DM back to confirm your time.</p>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ===== Reviews ===== -->
+  <section id="reviews">
+    <h2>Client Love</h2>
+    <!-- EDIT: replace with real client reviews (with their permission) -->
+    <div class="reviews">
+      <div class="review"><div class="stars">★★★★★</div><p class="placeholder">A real client review goes here: screenshot your sweetest DMs and we'll add them.</p></div>
+      <div class="review"><div class="stars">★★★★★</div><p class="placeholder">Second review placeholder.</p></div>
+    </div>
+  </section>
+
+  <!-- ===== Policies ===== -->
+  <section id="policies">
+    <h2>Good to Know</h2>
+    <details>
+      <summary>Deposits</summary>
+      <div class="body"><p>Facials and Brazilian waxes (and any bundle that includes them) need a <b>10% deposit</b> to hold your spot. You'll get deposit details when your appointment is confirmed.</p></div>
+    </details>
+    <details>
+      <summary>Cancellations</summary>
+      <div class="body"><p>Cancel at least <b>24 hours</b> before your appointment to get your deposit back. Cancellations within 24 hours keep the deposit.</p></div>
+    </details>
+    <details>
+      <summary>No-shows</summary>
+      <div class="body"><p>Life happens. Just let me know! After <b>two no-shows without any communication</b>, you won't be able to book again.</p></div>
+    </details>
+    <details id="prep">
+      <summary>Before &amp; after your appointment</summary>
+      <div class="body">
+        <ul>
+          <li><b>Bikini &amp; Brazilian waxes:</b> don't shave for at least <b>2 weeks</b> before.</li>
+          <li><b>All other waxes:</b> don't shave for at least <b>1 week</b> before.</li>
+          <li><b>After a bikini or Brazilian wax:</b> no sex for <b>72 hours</b>.</li>
+          <li><b>After any lash service:</b> don't get your lashes wet or wash them for the first <b>24 hours</b>.</li>
+        </ul>
+      </div>
+    </details>
+    <details>
+      <summary>FAQ</summary>
+      <div class="body">
+        <p><b>Where are you?</b><br>High Point, NC. The exact address is sent when your appointment is confirmed.</p><br>
+        <p><b>Do you do house calls?</b><br>Yes! Any day from 8 PM to midnight, and during regular hours on Wednesdays and Sundays.</p><br>
+        <!-- EDIT: confirm payment methods -->
+        <p><b>How do I pay?</b><br>Payment options are shared when your appointment is confirmed.</p><br>
+        <p><b>Is my appointment booked when I send the request?</b><br>Not yet. You'll get a DM or text back to confirm your time (and deposit, if needed).</p>
+      </div>
+    </details>
+  </section>
+
+  <footer>
+    <p class="script">Foofie Boutique</p>
+    <p>High Point, North Carolina · Made with 💕</p>
+  </footer>
+</div>
+
+<!-- Bag bar -->
+<div class="bagbar" id="bagbar"><button data-open-booking><span><span class="count" id="bagCount">0</span>Request booking</span><span id="bagTotal">$0</span></button></div>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
+<div class="lightbox" id="lightbox"><img class="grade" alt=""></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =====================================================================
+   EDIT HERE: everything about the business lives in this block.
+   ===================================================================== */
+const CONFIG = {
+  instagram: "hassanahkhalifa",  // where booking DMs go
+  phone: "",                     // e.g. "3365551234" to show a "Text instead" button
+  depositRate: 0.10,
+};
+
+// Each category = one button on the page. Options are what clients can book.
+// mins = minutes (used to suggest start times). deposit:true = needs 10% deposit.
+const SERVICES = [
+  { id:"facials", name:"Facials", emoji:"🧖🏾‍♀️", img:"images/facial.jpg", pos:"center 66%",  // pos = which part of the photo to show
+    desc:"A relaxing deep-clean facial to cleanse, exfoliate and leave your skin glowing.",
+    tip:"Facials need a <b>10% deposit</b> to hold your spot.",
+    options:[
+      { id:"facial", name:"Signature Facial", mins:60, time:"45–60 min", price:60, deposit:true },
+      { id:"peel", name:"Add a Facial Peel", mins:15, time:"add-on", price:25, deposit:true, note:"Add to any facial", addon:true },
+    ]},
+  { id:"makeup", name:"Makeup", emoji:"💄", img:"images/makeup-warm-glam.jpg", pos:"center 50%",
+    desc:"Soft, flawless glam for everyday, date night, photos, birthdays and events.",
+    options:[
+      { id:"softbeat", name:"Soft Beat / Everyday Glam", mins:60, time:"60 min", price:65 },
+    ]},
+  { id:"waxing", name:"Waxing", emoji:"🍯",
+    desc:"Smooth from head to toe. Every wax, every area.",
+    tip:"<b>Before:</b> no shaving for 1 week (2 weeks for bikini &amp; Brazilian). <b>After a bikini or Brazilian:</b> no sex for 72 hours.",
+    options:[
+      { id:"w-brow", name:"Brows", mins:15, time:"15 min", price:10 },
+      { id:"w-lip", name:"Lip", mins:15, time:"15 min", price:10 },
+      { id:"w-chin", name:"Chin", mins:15, time:"15 min", price:10 },
+      { id:"w-under", name:"Underarms", mins:25, time:"25 min", price:20 },
+      { id:"w-stomach", name:"Stomach", mins:25, time:"25 min", price:20 },
+      { id:"w-arms", name:"Arms", mins:25, time:"25 min", price:30 },
+      { id:"w-legs", name:"Legs", mins:25, time:"25 min", price:30 },
+      { id:"w-bikini", name:"Bikini", mins:30, time:"30 min", price:45 },
+      { id:"w-brazilian", name:"Brazilian", mins:45, time:"45 min", price:55, deposit:true },
+      { id:"w-full", name:"Full Body", mins:90, time:"1.5 hrs", price:110 },
+    ]},
+  { id:"lashes", name:"Lashes", emoji:"👁️", img:"images/lashes.jpg", pos:"center 45%",
+    desc:"Fluffy, pretty lashes that make your eyes pop.",
+    tip:"<b>Aftercare:</b> don't get your lashes wet or wash them for the first 24 hours.",
+    options:[
+      { id:"lash-set", name:"Lash Application", mins:30, time:"30 min", price:40 },
+    ]},
+  { id:"lift", name:"Lash Lift", emoji:"🦋",
+    desc:"Your natural lashes, lifted and curled for weeks. No mascara needed.",
+    tip:"<b>Aftercare:</b> don't get your lashes wet or wash them for the first 24 hours.",
+    options:[
+      { id:"lash-lift", name:"Lash Lift", mins:45, time:"45 min", price:45 },
+    ]},
+  { id:"lamination", name:"Brow Lamination", emoji:"✨",
+    desc:"Brushed-up, full, fluffy brows that stay in place.",
+    options:[
+      { id:"brow-lam", name:"Brow Lamination", mins:45, time:"45 min", price:45 },
+    ]},
+  { id:"tint", name:"Lash & Brow Tint", emoji:"🖤",
+    desc:"Darker, fuller-looking lashes and brows, without makeup.",
+    tip:"<b>Aftercare:</b> after a lash tint, don't get your lashes wet for the first 24 hours.",
+    options:[
+      { id:"tint", name:"Lash & Brow Tint", mins:25, time:"25 min", price:25 },
+    ]},
+  { id:"bundles", name:"Bundles", emoji:"🎀", featured:true,
+    desc:"Treat yourself and save. Bestie-approved combos.",
+    options:[
+      { id:"b-lifted", name:"Lifted & Tinted", incl:"Lash Lift + Lash & Brow Tint", mins:70, time:"70 min", price:60, was:70 },
+      { id:"b-brow", name:"Brow Bestie", incl:"Brow Wax + Brow Lamination + Tint", mins:85, time:"85 min", price:68, was:80 },
+      { id:"b-glow", name:"Full Glow Up", incl:"Lash Lift + Brow Lamination + Tint", mins:115, time:"about 2 hrs", price:99, was:115 },
+      { id:"b-fresh", name:"Fresh Face", incl:"Signature Facial + Brow Wax + Lip Wax", mins:90, time:"90 min", price:72, was:80, deposit:true },
+      { id:"b-picture", name:"Picture Day", incl:"Signature Facial + Soft Beat Makeup", mins:120, time:"2 hrs", price:110, was:125, deposit:true },
+      { id:"b-smooth", name:"Silky Smooth", incl:"Brazilian + Underarm Wax", mins:70, time:"70 min", price:68, was:75, deposit:true },
+    ]},
+];
+
+const GALLERY = [
+  { src:"images/makeup-soft-beat.jpg", alt:"Soft beat makeup" },
+  { src:"images/makeup-warm-glam.jpg", alt:"Warm glam makeup" },
+  { src:"images/lashes.jpg", alt:"Lashes and brows" },
+  { src:"images/makeup-grad-glam.jpg", alt:"Graduation glam makeup" },
+  { src:"images/facial.jpg", alt:"Facial in progress" },
+];
+
+// Hours, in minutes from midnight. 0=Sun ... 6=Sat
+const HOURS = {
+  0:{ open:12*60, close:20*60, houseOnly:false },
+  3:{ open:9*60,  close:18*60, houseOnly:false },
+  other:{ open:20*60, close:24*60, houseOnly:true },
+};
+/* ===================================================================== */
+
+const $ = s => document.querySelector(s);
+const money = n => "$" + (Number.isInteger(n) ? n : n.toFixed(2));
+const ALL = {};
+SERVICES.forEach(c => c.options.forEach(o => ALL[o.id] = { ...o, cat:c.name }));
+const bag = new Set();
+
+/* ---------- Render page ---------- */
+function thumb(c){
+  return c.img ? `<img class="thumb grade" style="object-position:${c.pos || "center"}" src="${c.img}" alt="" loading="lazy">` : `<span class="thumb">${c.emoji}</span>`;
+}
+$("#links").innerHTML = SERVICES.map(c => {
+  const min = Math.min(...c.options.filter(o => !o.addon).map(o => o.price));
+  const from = c.options.filter(o => !o.addon).length > 1 ? `from ${money(min)}` : `${money(min)} · ${c.options[0].time}`;
+  return `<button class="link" data-cat="${c.id}">${thumb(c)}
+    <span class="txt"><span class="name">${c.name}${c.featured ? ' <span class="badge">SAVE</span>' : ""}</span><br><span class="from">${from}</span></span>
+    <span class="chev">›</span></button>`;
+}).join("");
+
+$("#gallery").innerHTML = GALLERY.map(g => `<button class="tint" data-zoom="${g.src}"><img class="grade" src="${g.src}" alt="${g.alt}" loading="lazy"></button>`).join("");
+
+/* ---------- Sheet ---------- */
+const sheet = $("#sheet"), scrim = $("#scrim");
+function openSheet(html){
+  sheet.innerHTML = html; sheet.scrollTop = 0;
+  sheet.classList.add("show"); scrim.classList.add("show"); document.body.classList.add("locked");
+  $("#bagbar").classList.remove("show");
+}
+function closeSheet(){
+  sheet.classList.remove("show"); scrim.classList.remove("show"); document.body.classList.remove("locked");
+  updateBag();
+}
+scrim.onclick = closeSheet;
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
+
+function grab(back){
+  return `<div class="grab">${back ? `<button class="back" data-back="${back}">‹ Back</button>` : ""}<button class="close" data-close aria-label="Close">✕</button></div>`;
+}
+
+function optRow(o){
+  const on = bag.has(o.id);
+  return `<div class="opt"><div class="info">
+      <div class="oname">${o.name}${o.deposit ? '<span class="badge">deposit</span>' : ""}</div>
+      ${o.incl ? `<div class="incl">${o.incl}</div>` : ""}
+      <div class="meta">${o.time}${o.note ? " · " + o.note : ""}</div>
+    </div>
+    <div class="price">${o.was ? `<span class="was">${money(o.was)}</span>` : ""}${money(o.price)}</div>
+    <button class="add ${on ? "on" : ""}" data-toggle="${o.id}">${on ? "Added ✓" : "Add"}</button></div>`;
+}
+
+function showCategory(id){
+  const c = SERVICES.find(s => s.id === id);
+  openSheet(`${grab()}
+    <div class="sheet-hero tint${c.img ? "" : " short"}">${c.img ? `<img class="grade" style="object-position:${c.pos || "center 30%"}" src="${c.img}" alt="">` : c.emoji}</div>
+    <div class="sheet-inner">
+      <h3>${c.name}</h3>
+      <p class="desc">${c.desc}</p>
+      ${c.tip ? `<p class="tip">${c.tip}</p>` : ""}
+      <div class="opts">${c.options.map(optRow).join("")}</div>
+      <button class="cta" data-open-booking style="margin-top:20px">Continue to booking ✨</button>
+      <p class="hint" style="text-align:center">Add as many services as you like, then continue.</p>
+    </div>`);
+  sheet.dataset.cat = id;
+}
+
+/* ---------- Bag ---------- */
+function totals(){
+  const items = [...bag].map(id => ALL[id]);
+  const price = items.reduce((s, o) => s + o.price, 0);
+  const mins = items.reduce((s, o) => s + o.mins, 0);
+  const dep = Math.round(items.filter(o => o.deposit).reduce((s, o) => s + o.price, 0) * CONFIG.depositRate * 100) / 100;
+  return { items, price, mins, dep };
+}
+function fmtMins(m){ const h = Math.floor(m / 60), r = m % 60; return (h ? h + " hr" + (h > 1 ? "s" : "") : "") + (h && r ? " " : "") + (r ? r + " min" : ""); }
+function updateBag(){
+  const t = totals();
+  $("#bagCount").textContent = t.items.length;
+  $("#bagTotal").textContent = money(t.price);
+  $("#bagbar").classList.toggle("show", t.items.length > 0 && !sheet.classList.contains("show"));
+}
+
+/* ---------- Times ---------- */
+function hoursFor(dateStr){
+  if (!dateStr) return null;
+  const [y, m, d] = dateStr.split("-").map(Number);
+  const day = new Date(y, m - 1, d).getDay();
+  return HOURS[day] || HOURS.other;
+}
+function fmtTime(min){
+  const h = Math.floor(min / 60) % 24, m = min % 60;
+  return `${(h % 12) || 12}:${String(m).padStart(2, "0")} ${h < 12 ? "AM" : "PM"}`;
+}
+function slots(dateStr, dur){
+  const h = hoursFor(dateStr); if (!h) return [];
+  const out = [];
+  for (let t = h.open; t + Math.max(dur, 30) <= h.close; t += 30) out.push(t);
+  if (!out.length) out.push(h.open);
+  return out;
+}
+
+/* ---------- Booking ---------- */
+const form = { name:"", phone:"", ig:"", date:"", time:"", where:"studio", area:"", first:false, notes:"", agree:false };
+
+function showBooking(){
+  const t = totals();
+  const today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+  const minDate = today.toISOString().slice(0, 10);
+  const back = sheet.classList.contains("show") && sheet.dataset.cat ? sheet.dataset.cat : "";
+  openSheet(`${grab(back)}
+    <div class="sheet-inner">
+      <h3>Book with me</h3>
+      <p class="desc">Send a request and I'll DM you back to confirm your time 💕</p>
+      ${t.items.length ? `
+        <div class="bag-list">${t.items.map(o => `<div class="bag-item"><span><b>${o.name}</b><br><span class="hint">${o.cat} · ${o.time}</span></span><span>${money(o.price)} <button class="rm" data-remove="${o.id}" aria-label="Remove">✕</button></span></div>`).join("")}</div>
+        <div class="totals">
+          <div class="row big"><span>Total</span><span>${money(t.price)}</span></div>
+          <div class="row hint"><span>About ${fmtMins(t.mins)}</span></div>
+          ${t.dep ? `<div class="row deposit"><span>10% deposit to hold your spot</span><span>${money(t.dep)}</span></div>` : ""}
+        </div>
+        <button class="addmore" data-pick>+ Add another service</button>`
+      : `<p class="tip" style="margin-top:14px">Pick at least one service to get started.</p>
+         <div class="links" style="margin-top:12px">${SERVICES.map(c => `<button class="link" data-cat="${c.id}">${thumb(c)}<span class="txt"><span class="name">${c.name}</span></span><span class="chev">›</span></button>`).join("")}</div>`}
+      ${t.items.length ? `
+      <form id="bookForm" novalidate>
+        <label class="f">Your name<input name="name" autocomplete="name" value="${esc(form.name)}" required></label>
+        <div class="two">
+          <label class="f">Phone<input name="phone" type="tel" autocomplete="tel" value="${esc(form.phone)}" required></label>
+          <label class="f">Instagram <span class="hint">(optional)</span><input name="ig" placeholder="@you" value="${esc(form.ig)}"></label>
+        </div>
+        <div class="two">
+          <label class="f">Date<input name="date" type="date" min="${minDate}" value="${form.date}" required></label>
+          <label class="f">Start time<select name="time" required></select></label>
+        </div>
+        <p class="hint" id="dayHint"></p>
+        <div class="f"><span style="font-size:13px;font-weight:500">Where?</span>
+          <div class="seg">
+            <label><input type="radio" name="where" value="studio" ${form.where === "studio" ? "checked" : ""}>🏠 Her studio</label>
+            <label><input type="radio" name="where" value="house" ${form.where === "house" ? "checked" : ""}>🚗 House call</label>
+          </div>
+        </div>
+        <label class="f" id="areaField">Your area / neighborhood<input name="area" placeholder="e.g. Emerywood, Jamestown…" value="${esc(form.area)}"></label>
+        <label class="check"><input type="checkbox" name="first" ${form.first ? "checked" : ""}> This is my first visit</label>
+        <label class="f">Anything I should know? <span class="hint">(optional: allergies, the look you want, inspo…)</span><textarea name="notes">${esc(form.notes)}</textarea></label>
+        <label class="check"><input type="checkbox" name="agree" ${form.agree ? "checked" : ""}> <span>I've read the <a href="#policies" data-policies>deposit, cancellation &amp; prep policies</a>.</span></label>
+        <p class="err" id="err"></p>
+        <button class="submit" type="submit">Send my request 💌</button>
+      </form>` : ""}
+    </div>`);
+  sheet.dataset.cat = "";
+  if (t.items.length) wireForm();
+}
+
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c])); }
+
+function wireForm(){
+  const f = $("#bookForm");
+  const sync = () => {
+    const fd = new FormData(f);
+    Object.assign(form, { name:fd.get("name"), phone:fd.get("phone"), ig:fd.get("ig"), date:fd.get("date"), time:fd.get("time") || "", where:fd.get("where") || "studio", area:fd.get("area"), notes:fd.get("notes"), first:!!fd.get("first"), agree:!!fd.get("agree") });
+  };
+  const refreshTimes = () => {
+    const h = hoursFor(f.date.value), dur = totals().mins, sel = f.time;
+    const studio = f.querySelector('input[value="studio"]');
+    if (!h){ sel.innerHTML = `<option value="">Pick a date first</option>`; $("#dayHint").textContent = ""; }
+    else {
+      const prev = form.time;
+      sel.innerHTML = slots(f.date.value, dur).map(t => `<option value="${fmtTime(t)}">${fmtTime(t)}</option>`).join("");
+      if ([...sel.options].some(o => o.value === prev)) sel.value = prev;
+      $("#dayHint").textContent = h.houseOnly
+        ? "🌙 After-hours (8 PM – midnight): house calls only on this day."
+        : `☀️ Open ${fmtTime(h.open)} – ${fmtTime(h.close)} this day.`;
+      studio.disabled = h.houseOnly;
+      if (h.houseOnly) f.querySelector('input[value="house"]').checked = true;
+    }
+    $("#areaField").style.display = f.querySelector('input[value="house"]').checked ? "" : "none";
+    sync();
+  };
+  f.addEventListener("input", sync);
+  f.addEventListener("change", refreshTimes);
+  refreshTimes();
+  f.addEventListener("submit", e => {
+    e.preventDefault(); sync();
+    const miss = [];
+    if (!form.name.trim()) miss.push("your name");
+    if (!form.phone.trim()) miss.push("a phone number");
+    if (!form.date) miss.push("a date");
+    if (form.where === "house" && !form.area.trim()) miss.push("your area for the house call");
+    if (miss.length) return $("#err").textContent = "Please add " + miss.join(", ") + ".";
+    if (!form.agree) return $("#err").textContent = "Please confirm you've read the policies.";
+    showDone();
+  });
+}
+
+function buildMessage(){
+  const t = totals();
+  const [y, m, d] = form.date.split("-").map(Number);
+  const dateTxt = new Date(y, m - 1, d).toLocaleDateString("en-US", { weekday:"short", month:"short", day:"numeric" });
+  return [
+    "Hi Foofie Boutique! 🎀 I'd like to book:",
+    ...t.items.map(o => `• ${o.name} (${money(o.price)})`),
+    `Total: ${money(t.price)} · about ${fmtMins(t.mins)}`,
+    t.dep ? `Deposit: ${money(t.dep)} (10%)` : null,
+    "",
+    `📅 ${dateTxt} at ${form.time}`,
+    form.where === "house" ? `🚗 House call, ${form.area}` : "🏠 At your studio",
+    `👤 ${form.name} · ${form.phone}${form.ig ? " · " + form.ig : ""}`,
+    form.first ? "✨ First visit!" : null,
+    form.notes.trim() ? `📝 ${form.notes.trim()}` : null,
+    "",
+    "I've read the policies 💕",
+  ].filter(l => l !== null).join("\n");
+}
+
+function showDone(){
+  const msg = buildMessage();
+  openSheet(`${grab()}
+    <div class="sheet-inner done">
+      <div class="big-emoji">💌</div>
+      <h3>Almost done!</h3>
+      <p class="desc">Send this message to finish your request. Your spot is held once I confirm${totals().dep ? " and your deposit is in" : ""}.</p>
+      <div class="msg" id="msgText">${esc(msg)}</div>
+      <div class="btn-row">
+        <a class="btn-dark" id="dmBtn" href="https://ig.me/m/${CONFIG.instagram}" target="_blank" rel="noopener">Copy &amp; send on Instagram</a>
+        ${CONFIG.phone ? `<a class="btn-ghost" href="sms:${CONFIG.phone}?&body=${encodeURIComponent(msg)}">Text it instead</a>` : ""}
+        <button class="back" data-edit style="margin-top:6px">‹ Edit my request</button>
+      </div>
+      <p class="hint" style="margin-top:14px">Tip: on Instagram, just tap the message box and paste.</p>
+    </div>`);
+  $("#dmBtn").addEventListener("click", () => copy(msg));
+}
+
+async function copy(text){
+  try { await navigator.clipboard.writeText(text); }
+  catch { const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); }
+  toast("Message copied! Paste it in the DM 💕");
+}
+function toast(t){ const el = $("#toast"); el.textContent = t; el.classList.add("show"); setTimeout(() => el.classList.remove("show"), 2600); }
+
+/* ---------- Clicks ---------- */
+document.addEventListener("click", e => {
+  const el = e.target.closest("[data-cat],[data-toggle],[data-open-booking],[data-close],[data-back],[data-remove],[data-pick],[data-edit],[data-zoom],[data-policies]");
+  if (!el) return;
+  const d = el.dataset;
+  if (d.cat) showCategory(d.cat);
+  else if (d.toggle){
+    bag.has(d.toggle) ? bag.delete(d.toggle) : bag.add(d.toggle);
+    el.classList.toggle("on", bag.has(d.toggle));
+    el.textContent = bag.has(d.toggle) ? "Added ✓" : "Add";
+  }
+  else if ("openBooking" in d) showBooking();
+  else if ("close" in d) closeSheet();
+  else if (d.back) showCategory(d.back);
+  else if (d.remove){ bag.delete(d.remove); showBooking(); }
+  else if ("pick" in d){ sheet.dataset.cat = ""; showBookingPicker(); }
+  else if ("edit" in d) showBooking();
+  else if (d.zoom){ const lb = $("#lightbox"); lb.querySelector("img").src = d.zoom; lb.classList.add("show"); }
+  else if ("policies" in d){ e.preventDefault(); closeSheet(); $("#prep").open = true; $("#policies").scrollIntoView(); }
+});
+$("#lightbox").onclick = () => $("#lightbox").classList.remove("show");
+
+function showBookingPicker(){
+  openSheet(`${grab()}
+    <div class="sheet-inner"><h3>Add a service</h3>
+    <div class="links" style="margin-top:12px">${SERVICES.map(c => `<button class="link" data-cat="${c.id}">${thumb(c)}<span class="txt"><span class="name">${c.name}</span></span><span class="chev">›</span></button>`).join("")}</div></div>`);
+}
+</script>
+</body>
+</html>
