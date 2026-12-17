@@ -72,7 +72,12 @@
 
   .reviews{display:flex;flex-direction:column;gap:10px}
   .review{background:var(--card);border-radius:18px;padding:14px 16px;box-shadow:var(--shadow);font-size:14px}
-  .review .stars{color:var(--gold);letter-spacing:2px;font-size:13px}
+  .review{margin:0;position:relative;padding:18px 18px 14px 44px}
+  .review::before{content:"\201C";position:absolute;left:14px;top:2px;font-family:"Great Vibes",cursive;font-size:56px;line-height:1;color:var(--pink)}
+  .review blockquote{margin:0;font-size:14px;color:#3d3437}
+  .review figcaption{margin-top:8px;font-weight:600;font-size:13.5px}
+  .review figcaption::before{content:"— "}
+  .review figcaption span{font-weight:400;color:var(--muted)}
   .placeholder{color:var(--muted);font-style:italic}
 
   details{background:var(--card);border-radius:18px;box-shadow:var(--shadow);margin-bottom:10px;overflow:hidden}
@@ -238,10 +243,11 @@
   <!-- ===== Reviews ===== -->
   <section id="reviews">
     <h2>Client Love</h2>
-    <!-- EDIT: replace with real client reviews (with their permission) -->
+    <!-- Real client reviews: add new ones by copying a <figure> block -->
     <div class="reviews">
-      <div class="review"><div class="stars">★★★★★</div><p class="placeholder">A real client review goes here: screenshot your sweetest DMs and we'll add them.</p></div>
-      <div class="review"><div class="stars">★★★★★</div><p class="placeholder">Second review placeholder.</p></div>
+      <figure class="review"><blockquote>Five stars, make up was perfect! It made me feel extra special on my birthday! Most definitely booked for my wedding!!!</blockquote><figcaption>Dee <span>· Makeup</span></figcaption></figure>
+      <figure class="review"><blockquote>She's very professional, clean space and she made sure everything was how I wanted. Can't wait to go back!</blockquote><figcaption>Ari</figcaption></figure>
+      <figure class="review"><blockquote>Hassanah always give me the best experience whenever I book with her. I always feel so glamorous after getting my lashes done. I use to always get individual lashes and lay for 2+ hours, but with clusters I'm in and out within 30 mins</blockquote><figcaption>Ty <span>· Cluster Lashes</span></figcaption></figure>
     </div>
   </section>
 
